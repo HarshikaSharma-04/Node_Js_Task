@@ -11,12 +11,12 @@ app.get('/', (req, res) => {
 });
 
 // Add routes
-// GET /status → { status: "online" }
+// GET /status { status: "online" }
 app.get('/status', (req, res) => {
   res.json({ status: "online" });
 });
 
-// GET /telemetry → sample JSON
+// GET /telemetry sample JSON
 app.get('/telemetry', (req, res) => {
   const Telemetry = {
     temperature: 24,
@@ -27,7 +27,7 @@ app.get('/telemetry', (req, res) => {
   res.json(Telemetry);
 });
 
-// POST /telemetry → log body data
+// POST /telemetry log body data
 app.post('/telemetry', (req, res) => {
   const bData = req.body;
   console.log("Received telemetry:", bData);

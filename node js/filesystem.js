@@ -6,8 +6,11 @@ const telemetry_data={ temperature: 24, voltage: 3.7}
 
 tel_data.writeFileSync(
     './data/telemetry.json',
-    JSON.stringify(telemetry_data, null, 2)
-)
+    JSON.stringify(telemetry_data, null, 2)  //converts a JavaScript object into a JSON-formatted string
+) 
+//JSON.stringify(value, replacer, space) - Syntax 
+// replacer=>controls how the objects are transformed or filtered during this conversion
+
 const jsondata=tel_data.readFileSync('./data/telemetry.json','utf8')
 const jsdata=JSON.parse(jsondata);
 console.log("Telemetry data:")
